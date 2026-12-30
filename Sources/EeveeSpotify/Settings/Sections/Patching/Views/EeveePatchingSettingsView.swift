@@ -16,13 +16,7 @@ struct EeveePatchingSettingsView: View {
                             .localizeWithFormat("restart_is_required_description".localized)
                     )
             ) {
-                Toggle(
-                    "do_not_patch_premium".localized,
-                    isOn: Binding<Bool>(
-                        get: { patchType == .disabled },
-                        set: { patchType = $0 ? .disabled : .requests }
-                    )
-                )
+                
             }
             
             .onChange(of: patchType) { newPatchType in
